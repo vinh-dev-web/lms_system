@@ -1,0 +1,32 @@
+.student-theme {
+    --color-primary: #{$student-primary};
+    --color-secondary: #{$student-secondary};
+    --color-accent: #{$student-accent};
+    --color-background: #{$student-bg};
+
+    background-color: $student-bg;
+
+    .dashboard-card {
+        background: $student-card;
+        border: 2px solid $student-primary;
+        box-shadow: 0 4px 6px rgba($student-primary, 0.1);
+
+        &:hover {
+            box-shadow: 0 8px 12px rgba($student-primary, 0.15);
+            transform: translateY(-2px);
+        }
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, $student-primary, $student-secondary);
+        color: $white;
+
+        &:hover {
+            background: linear-gradient(135deg, darken($student-primary, 10%), darken($student-secondary, 10%));
+        }
+    }
+
+    .progress-bar {
+        background: linear-gradient(90deg, $student-primary, $student-secondary);
+    }
+}

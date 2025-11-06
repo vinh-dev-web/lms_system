@@ -1,0 +1,118 @@
+// ============================================
+// FONT FAMILIES
+// ============================================
+
+$font-primary:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Roboto",
+    sans-serif;
+
+$font-mono: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+
+$font-vietnamese: "Be Vietnam Pro", "Inter", sans-serif;
+
+// ============================================
+// FONT SIZES
+// ============================================
+// Base
+$font-size-base: 16px;
+
+// Scale (Major Third - 1.250)
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-lg: 1.125rem; // 18px
+$font-size-xl: 1.25rem; // 20px
+$font-size-2xl: 1.5rem; // 24px
+$font-size-3xl: 1.875rem; // 30px
+$font-size-4xl: 2.25rem; // 36px
+$font-size-5xl: 3rem; // 48px
+$font-size-6xl: 3.75rem; // 60px
+
+// ============================================
+// FONT WEIGHTS
+// ============================================
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+// ============================================
+// LINE HEIGHTS
+// ============================================
+$line-height-tight: 1.25;
+$line-height-snug: 1.375;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.625;
+$line-height-loose: 2;
+
+// ============================================
+// LETTER SPACING
+// ============================================
+$letter-spacing-tighter: -0.05em;
+$letter-spacing-tight: -0.025em;
+$letter-spacing-normal: 0;
+$letter-spacing-wide: 0.025em;
+$letter-spacing-wider: 0.05em;
+$letter-spacing-widest: 0.1em;
+
+// ============================================
+// HEADING STYLES
+// ============================================
+$heading-font-family: $font-vietnamese;
+$heading-font-weight: $font-weight-bold;
+$heading-line-height: $line-height-tight;
+$heading-letter-spacing: $letter-spacing-tight;
+$heading-color: $gray-900;
+
+// H1 - Page titles
+$h1-size: $font-size-4xl;
+$h1-weight: $font-weight-extrabold;
+$h1-line-height: 1.2;
+
+// H2 - Section titles
+$h2-size: $font-size-3xl;
+$h2-weight: $font-weight-bold;
+$h2-line-height: 1.3;
+
+// H3 - Subsection titles
+$h3-size: $font-size-2xl;
+$h3-weight: $font-weight-bold;
+$h3-line-height: 1.35;
+
+// H4 - Card titles
+$h4-size: $font-size-xl;
+$h4-weight: $font-weight-semibold;
+$h4-line-height: 1.4;
+
+// H5 - Small headings
+$h5-size: $font-size-lg;
+$h5-weight: $font-weight-semibold;
+$h5-line-height: 1.5;
+
+// H6 - Smallest headings
+$h6-size: $font-size-base;
+$h6-weight: $font-weight-semibold;
+$h6-line-height: 1.5;
+
+// ============================================
+// BODY TEXT
+// ============================================
+$body-font-family: $font-vietnamese;
+$body-font-size: $font-size-base;
+$body-font-weight: $font-weight-normal;
+$body-line-height: $line-height-relaxed;
+$body-color: $gray-700;
+
+// ============================================
+// SPECIAL TEXT
+// ============================================
+$small-font-size: $font-size-sm;
+$caption-font-size: $font-size-xs;
+$label-font-size: $font-size-sm;
+$label-font-weight: $font-weight-medium;

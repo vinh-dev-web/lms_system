@@ -1,0 +1,32 @@
+.teacher-theme {
+    --color-primary: #{$teacher-primary};
+    --color-secondary: #{$teacher-secondary};
+    --color-accent: #{$teacher-accent};
+    --color-background: #{$teacher-bg};
+
+    background-color: $teacher-bg;
+
+    .dashboard-card {
+        background: $teacher-card;
+        border: 2px solid $teacher-primary;
+        box-shadow: 0 4px 6px rgba($teacher-primary, 0.1);
+
+        &:hover {
+            box-shadow: 0 8px 12px rgba($teacher-primary, 0.15);
+            transform: translateY(-2px);
+        }
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, $teacher-primary, $teacher-secondary);
+        color: $white;
+
+        &:hover {
+            background: linear-gradient(135deg, darken($teacher-primary, 10%), darken($teacher-secondary, 10%));
+        }
+    }
+
+    .sidebar {
+        background: linear-gradient(180deg, $teacher-primary, darken($teacher-primary, 10%));
+    }
+}

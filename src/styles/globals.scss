@@ -1,0 +1,261 @@
+@import "./variables/colors";
+@import "./variables/typography";
+@import "./variables/spacing";
+@import "./variables/breakpoints";
+
+@import "./mixins/responsive";
+@import "./mixins/utilities";
+
+:root {
+    // Fonts
+    --font-primary: var(--font-inter);
+    --font-vietnamese: var(--font-be-vietnam);
+    --font-mono: var(--font-mono);
+
+    // Colors
+    --color-primary: #{$primary-blue};
+    --color-secondary: #{$secondary-purple};
+    --color-accent: #{$accent-orange};
+
+    --color-success: #{$success};
+    --color-warning: #{$warning};
+    --color-error: #{$error};
+    --color-info: #{$info};
+
+    --color-background: #{$background};
+    --color-text-primary: #{$text-primary};
+    --color-text-secondary: #{$text-secondary};
+    --color-border: #{$border};
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: $font-size-base;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: $body-font-family;
+    font-size: $body-font-size;
+    font-weight: $body-font-weight;
+    line-height: $body-line-height;
+    color: $body-color;
+    background-color: $background;
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: $heading-font-family;
+    font-weight: $heading-font-weight;
+    line-height: $heading-line-height;
+    letter-spacing: $heading-letter-spacing;
+    color: $heading-color;
+    margin-bottom: $space-4;
+}
+
+h1 {
+    font-size: $h1-size;
+    font-weight: $h1-weight;
+    line-height: $h1-line-height;
+}
+
+h2 {
+    font-size: $h2-size;
+    font-weight: $h2-weight;
+    line-height: $h2-line-height;
+}
+
+h3 {
+    font-size: $h3-size;
+    font-weight: $h3-weight;
+    line-height: $h3-line-height;
+}
+
+h4 {
+    font-size: $h4-size;
+    font-weight: $h4-weight;
+    line-height: $h4-line-height;
+}
+
+h5 {
+    font-size: $h5-size;
+    font-weight: $h5-weight;
+    line-height: $h5-line-height;
+}
+
+h6 {
+    font-size: $h6-size;
+    font-weight: $h6-weight;
+    line-height: $h6-line-height;
+}
+
+p {
+    margin-bottom: $space-4;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+a {
+    color: $primary-blue;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+        color: $primary-blue-dark;
+        text-decoration: underline;
+    }
+}
+
+strong,
+b {
+    font-weight: $font-weight-bold;
+}
+
+em,
+i {
+    font-style: italic;
+}
+
+small {
+    font-size: $small-font-size;
+}
+
+code {
+    font-family: $font-mono;
+    font-size: 0.9em;
+    background-color: $gray-100;
+    padding: $space-1 $space-2;
+    border-radius: $radius-sm;
+    color: $error-dark;
+}
+
+pre {
+    font-family: $font-mono;
+    font-size: $font-size-sm;
+    background-color: $gray-900;
+    color: $gray-100;
+    padding: $space-4;
+    border-radius: $radius-base;
+    overflow-x: auto;
+    margin-bottom: $space-4;
+
+    code {
+        background: none;
+        padding: 0;
+        color: inherit;
+    }
+}
+
+ul,
+ol {
+    margin-bottom: $space-4;
+    padding-left: $space-6;
+
+    li {
+        margin-bottom: $space-2;
+    }
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+}
+
+input,
+textarea,
+select {
+    font-family: inherit;
+    font-size: inherit;
+    outline: none;
+}
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 $space-4;
+
+    @media (min-width: $breakpoint-sm) {
+        max-width: $container-sm;
+        padding: 0 $space-6;
+    }
+
+    @media (min-width: $breakpoint-md) {
+        max-width: $container-md;
+    }
+
+    @media (min-width: $breakpoint-lg) {
+        max-width: $container-lg;
+    }
+
+    @media (min-width: $breakpoint-xl) {
+        max-width: $container-xl;
+    }
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.font-bold {
+    font-weight: $font-weight-bold;
+}
+
+.font-semibold {
+    font-weight: $font-weight-semibold;
+}
+
+.font-medium {
+    font-weight: $font-weight-medium;
+}
+
+// Visibility
+.hidden {
+    display: none !important;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}

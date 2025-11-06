@@ -1,0 +1,90 @@
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-2;
+    padding: $space-3 $space-6;
+    font-size: $font-size-base;
+    font-weight: $font-weight-medium;
+    line-height: 1;
+    border-radius: $radius-base;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+    outline: none;
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    // Sizes
+    &--sm {
+        padding: $space-2 $space-4;
+        font-size: $font-size-sm;
+    }
+
+    &--lg {
+        padding: $space-4 $space-8;
+        font-size: $font-size-lg;
+    }
+
+    // Variants
+    &--primary {
+        background: $primary-blue;
+        color: $white;
+
+        &:hover:not(:disabled) {
+            background: $primary-blue-dark;
+            transform: translateY(-1px);
+            box-shadow: $shadow-md;
+        }
+    }
+
+    &--secondary {
+        background: $gray-200;
+        color: $gray-900;
+
+        &:hover:not(:disabled) {
+            background: $gray-300;
+        }
+    }
+
+    &--success {
+        background: $success;
+        color: $white;
+
+        &:hover:not(:disabled) {
+            background: $success-dark;
+        }
+    }
+
+    &--danger {
+        background: $error;
+        color: $white;
+
+        &:hover:not(:disabled) {
+            background: $error-dark;
+        }
+    }
+
+    &--outline {
+        background: transparent;
+        border: 2px solid $primary-blue;
+        color: $primary-blue;
+
+        &:hover:not(:disabled) {
+            background: $primary-blue;
+            color: $white;
+        }
+    }
+
+    &--ghost {
+        background: transparent;
+        color: $primary-blue;
+
+        &:hover:not(:disabled) {
+            background: rgba($primary-blue, 0.1);
+        }
+    }
+}
