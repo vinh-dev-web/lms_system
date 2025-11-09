@@ -1,7 +1,7 @@
 import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from "axios";
 import { toast } from "sonner";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ;
 
 // Create axios instance
 const axiosInstance: AxiosInstance = axios.create({
@@ -69,10 +69,10 @@ axiosInstance.interceptors.response.use(
 
 export default axiosInstance;
 
-// // Helper function
-// export const handleApiError = (error: unknown): string => {
-//   if (axios.isAxiosError(error)) {
-//     return error.response?.data?.message || error.message || "Đã có lỗi xảy ra";
-//   }
-//   return "Đã có lỗi xảy ra";
-// };
+ 
+export const handleApiError = (error: unknown): string => {
+  if (axios.isAxiosError(error)) {
+    return error.response?.data?.message || error.message || "Đã có lỗi xảy ra";
+  }
+  return "Đã có lỗi xảy ra";
+};
