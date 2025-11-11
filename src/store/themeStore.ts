@@ -1,8 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-export type ThemeMode = "light" | "dark" | "system";
-
 export type ThemeColor =
   | "blue"
   | "violet"
@@ -13,18 +11,14 @@ export type ThemeColor =
   | "slate";
 
 interface ThemeState {
-  mode: ThemeMode;
   color: ThemeColor;
-  setMode: (mode: ThemeMode) => void;
   setColor: (color: ThemeColor) => void;
 }
 
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set) => ({
-      mode: "system",
       color: "blue",
-      setMode: (mode) => set({ mode }),
       setColor: (color) => set({ color }),
     }),
     {

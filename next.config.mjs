@@ -25,10 +25,10 @@ const nextConfig = {
     optimizePackageImports: ["lucide-react"],
   },
 
-  // i18n: {
-  //   locales: ['en', 'vi'],
-  //   defaultLocale: 'vi',
-  // },
+  i18n: {
+    locales: ["en", "vi"],
+    defaultLocale: "vi",
+  },
 };
 
 // Xuất cấu hình, đã bọc với plugin next-intl

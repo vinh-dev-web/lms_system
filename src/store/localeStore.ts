@@ -1,7 +1,7 @@
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
-import { Locale, localeNames } from "@/config/i18n.config";
-import Cookies from "js-cookie";
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import Cookies from 'js-cookie';
+import type { Locale } from '@/config/i18n.config';
 
 interface LocaleState {
   locale: Locale;
@@ -11,15 +11,14 @@ interface LocaleState {
 export const useLocaleStore = create<LocaleState>()(
   persist(
     (set) => ({
-      locale: "vi",
+      locale: (Cookies.get('NEXT_LOCALE') as Locale) || 'vi',
       setLocale: (locale) => {
-        Cookies.set("NEXT_LOCALE", locale, { expires: 365 });
+        Cookies.set('NEXT_LOCALE', locale);
         set({ locale });
-        window.location.reload();
       },
     }),
     {
-      name: "locale-storage",
+      name: 'locale-storage',
     }
   )
 );

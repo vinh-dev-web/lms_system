@@ -1,19 +1,11 @@
-"use client";
-import { useEffect } from "react";
-import { useThemeStore } from "@/store/themeStore";
+"use client"
 
-export const ThemeProvider = ({children}:{children:React.ReactNode}) => {
-    const {mode}= useThemeStore()
+import * as React from "react"
+import { ThemeProvider as NextThemesProvider } from "next-themes"
 
-    useEffect(() => {
-        const root = window.document.documentElement;
-        root.classList.remove("light", "dark");
-        if(mode === "system"){
-            const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-            root.classList.add(systemTheme);
-        }else{
-            root.classList.add(mode);
-        }
-    },[mode])
-    return <>{children}</>
+export function ThemeProvider({
+  children,
+  ...props
+}: React.ComponentProps<typeof NextThemesProvider>) {
+  return <NextThemesProvider {...props}>{children}</NextThemesProvider>
 }

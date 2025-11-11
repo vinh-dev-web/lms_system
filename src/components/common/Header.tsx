@@ -1,8 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useTransition } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+
+
+import { useLocale, useTranslations } from 'next-intl';
 import {
   Search,
   Bell,
@@ -39,22 +42,10 @@ import {
   DropdownMenuRadioItem,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/use-auth";
-import {
-  useThemeStore,
-  themeColors,
-  type ThemeColor,
-  type ThemeMode,
-} from "@/store/themeStore";
-import { useLocaleStore } from "@/store/localeStore";
-import {
-  locales,
-  localeNames,
-  localeFlags,
-  type Locale,
-} from "@/config/i18n.config";
-import { getTranslation } from "@/lib/i18n";
+import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
-import "./Header.scss"
+import { ModeToggle } from "../button/ModeToggle";
+import { locales, localeNames, localeFlags, type Locale } from "@/config/i18n.config";
 
 interface Notification {
   id: string;
@@ -98,15 +89,32 @@ const navigationLinks = [
 export function Header() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
-  const { mode, color, setMode, setColor } = useThemeStore();
-  const { locale, setLocale } = useLocaleStore();
+  const { theme, setTheme } = useTheme();
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [notifications] = useState(mockNotifications);
 
-  const t = (key: string) => getTranslation(locale, key);
+  const t = useTranslations();
+const locale = useLocale();
+const router = useRouter();
+
+const handleLocaleChange = (newLocale: string) => {
+  // Chuyển hướng đến cùng path nhưng với locale mới
+  const newPath = pathname.replace(`/${locale}`, `/${newLocale}`);
+  router.push(newPath);
+};
+ 
+
+  const switchLanguage = (newLocale: string) => {
+    const newPath = `/${newLocale}${window.location.pathname.replace(/^\/[a-z]{2}/, '')}`;
+    router.push(newPath);
+    router.refresh(); // Refresh để load messages mới
+  };
+
+
+
 
   // Handle scroll effect
   useEffect(() => {
@@ -117,28 +125,8 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Apply theme mode
-  useEffect(() => {
-    const root = window.document.documentElement;
-    root.classList.remove("light", "dark");
 
-    if (mode === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-        .matches
-        ? "dark"
-        : "light";
-      root.classList.add(systemTheme);
-    } else {
-      root.classList.add(mode);
-    }
-  }, [mode]);
-
-  // Apply theme color
-  useEffect(() => {
-    const root = window.document.documentElement;
-    Object.values(themeColors).forEach((c) => root.classList.remove(c.class));
-    root.classList.add(themeColors[color].class);
-  }, [color]);
+ 
 
   // Keyboard shortcut for search
   useEffect(() => {
@@ -215,85 +203,22 @@ export function Header() {
                 <DropdownMenuSeparator />
                 <DropdownMenuRadioGroup
                   value={locale}
-                  onValueChange={(v) => setLocale(v as Locale)}
+                  onValueChange={handleLocaleChange}
                 >
-                  {locales.map((loc) => (
-                    <DropdownMenuRadioItem key={loc} value={loc}>
-                      <span className="mr-2">{localeFlags[loc]}</span>
-                      {localeNames[loc]}
-                    </DropdownMenuRadioItem>
-                  ))}
+                  <DropdownMenuRadioItem value="vi">
+                    <span className="mr-2">🇻🇳</span>
+                    Tiếng Việt
+                  </DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="en">
+                    <span className="mr-2">🇬🇧</span>
+                    English
+                  </DropdownMenuRadioItem>
                 </DropdownMenuRadioGroup>
               </DropdownMenuContent>
             </DropdownMenu>
 
             {/* Theme Switcher */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                  <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel>{t("header.theme")}</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-
-                {/* Theme Mode */}
-                <DropdownMenuSub>
-                  <DropdownMenuSubTrigger>
-                    <Monitor className="mr-2 h-4 w-4" />
-                    <span>Mode</span>
-                  </DropdownMenuSubTrigger>
-                  <DropdownMenuSubContent>
-                    <DropdownMenuItem onClick={() => setMode("light")}>
-                      <Sun className="mr-2 h-4 w-4" />
-                      <span>{t("header.themeLight")}</span>
-                      {mode === "light" && (
-                        <Check className="ml-auto h-4 w-4" />
-                      )}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => setMode("dark")}>
-                      <Moon className="mr-2 h-4 w-4" />
-                      <span>{t("header.themeDark")}</span>
-                      {mode === "dark" && (
-                        <Check className="ml-auto h-4 w-4" />
-                      )}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => setMode("system")}>
-                      <Monitor className="mr-2 h-4 w-4" />
-                      <span>{t("header.themeSystem")}</span>
-                      {mode === "system" && (
-                        <Check className="ml-auto h-4 w-4" />
-                      )}
-                    </DropdownMenuItem>
-                  </DropdownMenuSubContent>
-                </DropdownMenuSub>
-
-                {/* Theme Color */}
-                <DropdownMenuSeparator />
-                <div className="px-2 py-1.5 text-sm font-semibold">
-                  <Palette className="mr-2 inline h-4 w-4" />
-                  Color
-                </div>
-                <div className="header__color-picker">
-                  {(Object.keys(themeColors) as ThemeColor[]).map(
-                    (colorKey) => (
-                      <button
-                        key={colorKey}
-                        className={cn(
-                          "header__color-option",
-                          `header__color-option--${colorKey}`,
-                         color === colorKey && "header__color-option--active"
-                        )}
-                        onClick={() => setColor(colorKey)}
-                        aria-label={themeColors[colorKey].name}
-                      />
-                    )
-                  )}
-                </div>
-              </DropdownMenuContent>
-            </DropdownMenu>
+         <ModeToggle />
 
             {/* Notifications */}
             <DropdownMenu>
@@ -398,7 +323,7 @@ export function Header() {
               </DropdownMenu>
             ) : (
               <Link href="/login">
-                <Button size="sm">Login</Button>
+                <Button size="sm">{t("auth.login")}</Button>
               </Link>
             )}
 
