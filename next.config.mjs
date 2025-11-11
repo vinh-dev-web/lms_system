@@ -21,13 +21,7 @@ const nextConfig = {
   },
 
   experimental: {
-    appDir: true,
     optimizePackageImports: ["lucide-react"],
-  },
-
-  i18n: {
-    locales: ["en", "vi"],
-    defaultLocale: "vi",
   },
 };
 
